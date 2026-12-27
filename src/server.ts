@@ -14,6 +14,8 @@ import cors from 'cors';
 import makeWASocket, { DisconnectReason, useMultiFileAuthState } from '@whiskeysockets/baileys';
 import { pino } from 'pino';
 import { Boom } from '@hapi/boom';
+import path from 'path';
+import fs from 'fs';
 import { WhatsAppTracker, ProbeMethod } from './tracker.js';
 import { SignalTracker, getSignalAccounts, checkSignalNumber } from './signal-tracker.js';
 
@@ -22,6 +24,14 @@ const SIGNAL_API_URL = process.env.SIGNAL_API_URL || 'http://localhost:8080';
 
 const app = express();
 app.use(cors());
+
+// Serve the React client build (if present) so frontend and backend share one origin.
+// Resolve relative to this compiled file (dist/server.js) so it also works
+// when the app is packaged (files inside an asar).
+const clientBuildDir = path.resolve(__dirname, '..', 'client', 'build');
+if (fs.existsSync(clientBuildDir)) {
+    app.use(express.static(clientBuildDir));
+}
 
 const httpServer = createServer(app);
 const io = new Server(httpServer, {

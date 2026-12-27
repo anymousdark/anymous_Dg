@@ -129,6 +129,23 @@ The time between sending the probe message and receiving the CLIENT ACK (Status 
 
 In the web interface, you can switch between probe methods using the dropdown in the control panel. In CLI mode, the delete method is used by default.
 
+## Standalone Executable (Windows)
+
+Um único `.exe` (portable, sem instalação) é gerado pelo `electron-builder`. Ao executar, o app sobe o backend (porta 3001) e abre uma janela com a interface web (frontend React servido pelo backend a partir de `client/build`).
+
+```bash
+# Backend (TypeScript -> dist)
+npm run build
+
+# Client (React -> client/build)
+cd client && npm run build && cd ..
+
+# Pacote único .exe (portable)
+npm run build:exe
+```
+
+O exe é gerado em `dist\Device Activity Tracker <versão>.exe`.
+
 ## Common Issues
 
 - **Not Connecting to WhatsApp**: Delete the `auth_info_baileys/` folder and re-scan the QR code.
