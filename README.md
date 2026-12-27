@@ -129,9 +129,11 @@ The time between sending the probe message and receiving the CLIENT ACK (Status 
 
 In the web interface, you can switch between probe methods using the dropdown in the control panel. In CLI mode, the delete method is used by default.
 
-## Standalone Executable (Windows)
+## Standalone Executable (Windows & Linux)
 
-Um único `.exe` (portable, sem instalação) é gerado pelo `electron-builder`. Ao executar, o app sobe o backend (porta 3001) e abre uma janela com a interface web (frontend React servido pelo backend a partir de `client/build`).
+Um único `.exe` (portable, sem instalação) é gerado pelo `electron-builder` para Windows. Ao executar, o app sobe o backend (porta 3001) e abre uma janela (título: "Device Activity Tracker") com a interface web (frontend React servido pelo backend a partir de `client/build`). O ícone do exe é `example.png`.
+
+Para Linux, o `electron-builder` também pode gerar um AppImage (requer `mksquashfs` instalado) ou um diretório (unpacked).
 
 ```bash
 # Backend (TypeScript -> dist)
@@ -140,11 +142,14 @@ npm run build
 # Client (React -> client/build)
 cd client && npm run build && cd ..
 
-# Pacote único .exe (portable)
+# Pacote (Windows portable; Linux AppImage se tiver mksquashfs)
 npm run build:exe
+
+# Ou apenas o Linux (AppImage/dir)
+npx electron-builder --linux
 ```
 
-O exe é gerado em `dist\Device Activity Tracker <versão>.exe`.
+Os artefatos ficam em `dist\` (Windows) e `dist\` (Linux).
 
 ## Common Issues
 

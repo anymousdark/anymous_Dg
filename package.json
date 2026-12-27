@@ -66,7 +66,11 @@
       "client/build/**/*"
     ],
     "win": {
-      "target": "portable"
+      "target": "portable",
+      "icon": "example.png"
+    },
+    "linux": {
+      "target": "AppImage"
     }
   }
 }
